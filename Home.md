@@ -83,6 +83,16 @@ Some special care has to be taken for strings:
 - some calls require the string to be NULL-terminated
 - if a host call returns a newly allocated buffer, it must be freed to avoid memory leaks. The choice of who (guest or host) must free memory depends on the situation (so docs should clearly state it).
 
+## Suricata/WASM output module
+
+The output module is instantiated in the C code in [src/output-wasm.c](https://github.com/chifflier/suricata/blob/dev/wasm-wasmtime-v0.1/src/output-wasm.c). The C part is mostly a passthrough to Rust code.
+
+The rust [wasm](https://github.com/chifflier/suricata/blob/dev/wasm-wasmtime-v0.1/rust/src/wasm) module contains all the interesting files:
+- [compile.rs](https://github.com/chifflier/suricata/blob/dev/wasm-wasmtime-v0.1/rust/src/wasm/compile.rs): WASM compiler calls
+- [output.rs](https://github.com/chifflier/suricata/blob/dev/wasm-wasmtime-v0.1/rust/src/wasm/output.rs): output module calls, modules/instance initialization and function calls
+- [runtime.rs](https://github.com/chifflier/suricata/blob/dev/wasm-wasmtime-v0.1/rust/src/wasm/runtime.rs): host calls
+- [runtime_util.rs](https://github.com/chifflier/suricata/blob/dev/wasm-wasmtime-v0.1/rust/src/wasm/runtime_util.rs): helper functions to simplify wrapping host call arguments/return values, accessing memory, etc.
+
 ## Performance
 
 *TBD: I have not run any benchmarks at the moment*
