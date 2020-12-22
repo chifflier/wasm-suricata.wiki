@@ -18,7 +18,22 @@ There are many projects and acronyms, so here are those that are relevant to thi
 
 This is *not* the case here, as the intended use is to provide plugins for suricata parsers/output modules/detection plugins. This is important though, because many tools are designed for the 'in-browser' case, and rely on objects/data types/APIs that will not be provided by suricata.
 
+Main Interpreter/JIT projects:
+- `wasmer`: [wasmer.io](https://wasmer.io/). Good documentation and examples, and has support for several backends (Cranelift, LLVM, standalone).
+- `wasmtime`: [wasmtime.dev](https://wasmtime.dev/). Not so many examples, but clean API and good compilation speed, as well as execution. Seems to host the cranelift compiler development.
+- [`wasm3`](https://github.com/wasm3/wasm3). A high performance WebAssembly interpreter written in C
+- [`wamr`](https://github.com/bytecodealliance/wasm-micro-runtime) and others
+
+Only `wasmer` and `wasmtime` provide a nice integration/embedding with Rust code. See [below](#design-choices-and-questions) for design choices
+
 ## Design choices and questions
 
 - [ ] Choice 1: use `wasi` or not
-`wasi` is interesting if file I/O can be performed directly by modules. This is not required, IMHO
+
+`wasi` is interesting if file I/O can be performed directly by modules. This is not required, IMHO, and will add lots of code and useless complexity.
+However, certain compilers like [tinygo](https://tinygo.org/) always target `wasi`, so the produced modules cannot be run if not provided.
+
+- [ ] Choice 2: `wasmer` or `wasmtime`
+
+Difficult choice, both are interesting. I've done 2 different tests (one with each), both works and did not raise any blocking issue. This is totally subjective, but it seems `wasmtime` provides a nicer API and is a bit faster, so I went for `wasmtime`.
+
