@@ -26,6 +26,26 @@ Main Interpreter/JIT projects:
 
 Only `wasmer` and `wasmtime` provide a nice integration/embedding with Rust code. See [below](#design-choices-and-questions) for design choices
 
+## Languages
+
+Tests were successful with modules written in:
+- Rust (native support)
+- C (built with emscripten)
+- AssemblyScript (build with npm)
+
+## Compilation and cache
+
+## Memory
+
+The WASM virtual machine memory is entirely isolated. This has several important consequences:
+
+- the host can easily read/write in the guest memory. However, it does not know of its layout, nor what is currently allocated or free.
+To solve this problem, the host requires that the guest provides 2 functions: `sc_allocate` and `sc_free`. This is usually easy to map to functions to language allocation (`malloc`/`free` in C, `Vec/Box` allocation in Rust, etc.)
+
+## Performance
+
+*TBD: I have not run any benchmarks at the moment*
+
 ## Design choices and questions
 
 - [ ] Choice 1: use `wasi` or not
