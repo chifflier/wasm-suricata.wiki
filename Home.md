@@ -2,6 +2,20 @@ Welcome to the wasm-suricata wiki!
 
 *disclaimer: this is a experimental project, and the notes here describes what I have found or encountered during testing. I'm not expert in all the projects and technologies cited here and may have missed something, or made errors. If you have any comment or mistake to report, please [open an issue](https://github.com/chifflier/wasm-suricata/issues), it will be very welcome*.
 
+# Table of contents
+
+- [WASM](#wasm)
+  * [Ecosystem](#ecosystem)
+  * [Languages](#languages)
+  * [Compilation and cache](#compilation-and-cache)
+  * [Memory](#memory)
+  * [Host/Guest calls](#host-guest-calls)
+  * [Suricata/WASM output module](#suricata-wasm-output-module)
+  * [Performance](#performance)
+  * [Design choices and questions](#design-choices-and-questions)
+  * [Links/Other Resources](#links-other-resources)
+
+
 # WASM
 
 [WebAssembly](https://en.wikipedia.org/wiki/WebAssembly), aka wasm, is neither web nor assembly, but is a portable bytecode intended for fast and secure execution of programs across different systems.
